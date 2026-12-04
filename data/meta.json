@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-03T00:46:42.515Z",
-  "asOf": "2026-12-02",
+  "fetchedAt": "2026-12-04T03:23:51.128Z",
+  "asOf": "2026-12-03",
   "instruments": 20,
   "withPrices": 20,
   "failed": [],
-  "forexDate": "2026-12-02"
+  "forexDate": "2026-12-03"
 }
