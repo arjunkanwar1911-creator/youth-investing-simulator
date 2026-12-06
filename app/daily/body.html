@@ -1,0 +1,44 @@
+<header>
+    <div class="wrap">
+      <a class="back" href="./">&larr; Youth Investing Simulator</a>
+      <h1>Daily challenge</h1>
+      <p id="theme-line">Loading today&rsquo;s puzzle&hellip;</p>
+      <span class="week-chip" id="streak-chip">&nbsp;</span>
+      <span class="week-chip" id="timer-chip">&nbsp;</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <section>
+      <h2 id="theme-title">Today</h2>
+      <p class="story" id="teaches"></p>
+      <p class="story" id="pay-preview"></p>
+    </section>
+
+    <section id="play">
+      <h2>The puzzle</h2>
+      <p class="loading" id="loading">Loading prices&hellip;</p>
+      <p class="problem" id="error" role="alert" hidden></p>
+      <p class="question" id="question"></p>
+      <div id="puzzle"></div>
+      <button type="button" class="lock" id="lock" disabled>Lock in</button>
+    </section>
+
+    <section id="result-section" hidden>
+      <h2>The answer</h2>
+      <div class="verdict" id="verdict"></div>
+      <div id="reveal"></div>
+      <p class="pay-note" id="pay-note" aria-live="polite"></p>
+      <p class="story" id="come-back"></p>
+    </section>
+
+  </div>
+
+  <div class="wrap">
+    <footer>
+      <p class="disclaimer">Pretend money only. Educational, not financial advice.</p>
+      <p>A new puzzle every day at midnight India time, the same for everyone. You are paid for playing, not for being right.
+         Monthly prices from <a href="https://twelvedata.com">Twelve Data</a>, adjusted for share splits.</p>
+    </footer>
+  </div>

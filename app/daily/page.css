@@ -1,0 +1,30 @@
+    .question { font-size: 18px; font-weight: 600; line-height: 1.45; margin: 4px 0 14px; max-width: 62ch; }
+    .opts { display: grid; gap: 10px; }
+    .opt {
+      display: flex; gap: 12px; align-items: center; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 16px;
+    }
+    .opt:hover { background: var(--blue-soft); }
+    .opt input { width: 20px; height: 20px; flex: none; accent-color: var(--blue); }
+    .opt:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+
+    .statement { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .statement p { margin: 0 0 10px; font-size: 16px; }
+    .statement .pair { display: flex; gap: 10px; }
+    .statement .opt { flex: 1; padding: 9px 12px; justify-content: center; }
+
+    .guess-box { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .guess-box output { display: block; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+    .guess-box input[type="range"] { width: 100%; accent-color: var(--blue); }
+    .guess-box .ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+
+    .reveal-rows { list-style: none; margin: 12px 0 0; padding: 0; }
+    .reveal-rows li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--line-soft); }
+    .reveal-rows li.mine { font-weight: 700; color: var(--blue-dark); }
+    .reveal-rows .num { font-variant-numeric: tabular-nums; }
+    .reveal-text p { margin: 0 0 8px; color: var(--ink-2); max-width: 62ch; }
+    .pay-note { font-weight: 700; margin: 14px 0 6px; }
+    .pay-note.bad { color: #B91C1C; }
+    #result-section .verdict h3 { margin: 0 0 4px; }
+
+    @media (max-width: 640px) { .statement .pair { flex-direction: column; } }

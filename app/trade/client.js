@@ -12,7 +12,7 @@ export default function PageClient({ html }) {
       const { INSTRUMENTS } = await import('../../lib/universe.js');
       const { pricesInPaise } = await import('../../lib/prices.js');
       const { allocation, volatility, diversification, biggestDrop } = await import('../../lib/risk.js');
-      const { newPortfolio, buy, sell, value, isPortfolio, maxBuyPaise, STARTING_CASH_PAISE, PORTFOLIO_KEY } = await import('../../lib/portfolio.js');
+      const { newPortfolio, buy, sell, value, isPortfolio, maxBuyPaise, profitPaise, PORTFOLIO_KEY } = await import('../../lib/portfolio.js');
       const { syncOnSignIn, saveCloudPortfolio } = await import('../../lib/cloud.js');
       const { mountTutorial } = await import('../../lib/tutorial-ui.js');
       const { browserStorage, loadProgress, saveKeyFor, walletMode } = await import('../../lib/tutorial.js');
@@ -125,7 +125,7 @@ export default function PageClient({ html }) {
         $('cash').textContent = rupees(v.cashPaise);
         $('holdings').textContent = rupees(v.holdingsPaise);
         $('total').textContent = rupees(v.totalPaise);
-        const change = v.totalPaise - STARTING_CASH_PAISE;
+        const change = profitPaise(portfolio, v.totalPaise); // daily challenge bonus is not counted as profit
         $('vs-start').innerHTML = portfolio.trades.length
           ? `<span class="${change >= 0 ? 'up' : 'down'}">${signed(change)}</span> since you started`
           : '';
