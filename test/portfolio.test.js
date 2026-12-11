@@ -161,3 +161,72 @@ test('a buy costs exactly shares times price, to the paisa', () => {
   assert.equal(p.trades[0].totalPaise, 7 * pricePaise);
   assert.equal(value(p, { AAPL: pricePaise }).totalPaise, STARTING_CASH_PAISE);
 });
+
+// ---- deposit(): bonus cash that is never counted as profit ----
+import { deposit, depositsOf, profitPaise } from '../lib/portfolio.js';
+import { toRows, fromRows } from '../lib/cloud.js';
+
+test('deposit: adds the cash and the deposits total, and leaves the old portfolio alone', () => {
+  const start = newPortfolio();
+  const r = deposit(start, 1000 * 100);
+  assert.equal(r.ok, true);
+  assert.equal(r.portfolio.cashPaise, STARTING_CASH_PAISE + 100000);
+  assert.equal(r.portfolio.depositsPaise, 100000);
+  assert.equal(start.cashPaise, STARTING_CASH_PAISE);
+  assert.equal(start.depositsPaise, undefined);
+  assert.deepEqual(r.portfolio.holdings, {});
+  assert.equal(r.portfolio.trades.length, 0); // a deposit is not a trade
+});
+
+test('deposit: a missing depositsPaise counts as 0, and deposits add up', () => {
+  assert.equal(depositsOf(newPortfolio()), 0);
+  let p = newPortfolio();
+  for (const rupees of [1000, 2000, 12000]) p = deposit(p, rupees * 100).portfolio;
+  assert.equal(p.depositsPaise, 15000 * 100);
+  assert.equal(p.cashPaise, STARTING_CASH_PAISE + 15000 * 100);
+});
+
+test('deposit: refuses zero, negatives, part paise and non-numbers', () => {
+  for (const bad of [0, -100, 10.5, NaN, Infinity, '1000', null, undefined]) {
+    const r = deposit(newPortfolio(), bad);
+    assert.equal(r.ok, false, String(bad));
+    assert.match(r.reason, /whole number of paise/);
+  }
+});
+
+test('deposit: the bonus is never counted as profit', () => {
+  const p = deposit(newPortfolio(), 7000 * 100).portfolio;
+  const worth = value(p, {});
+  assert.equal(worth.totalPaise, STARTING_CASH_PAISE + 7000 * 100);
+  assert.equal(profitPaise(p, worth.totalPaise), 0); // nothing invested, nothing earned
+  assert.equal(profitPaise(newPortfolio(), STARTING_CASH_PAISE), 0);
+});
+
+test('deposit: buying and selling keep the deposits total, and profit stays honest', () => {
+  let p = deposit(newPortfolio(), 5000 * 100).portfolio;
+  p = ok(buy(p, { symbol: 'KO', quantity: 10, pricePaise: 650000, date: day }));
+  assert.equal(p.depositsPaise, 5000 * 100);
+  const sold = ok(sell(p, { symbol: 'KO', quantity: 4, pricePaise: 700000, date: day }));
+  assert.equal(sold.depositsPaise, 5000 * 100);
+  // KO went 6,500 -> 7,000 on 6 of the 10 shares still held: profit is only what trading earned.
+  const worth = value(sold, { KO: 700000 });
+  assert.equal(profitPaise(sold, worth.totalPaise), 10 * 50000);
+});
+
+test('deposit: a portfolio with deposits (or without) still counts as a saved portfolio', () => {
+  assert.equal(isPortfolio(deposit(newPortfolio(), 100000).portfolio), true);
+  assert.equal(isPortfolio(newPortfolio()), true);
+  assert.equal(isPortfolio({ ...newPortfolio(), depositsPaise: -5 }), false);
+  assert.equal(isPortfolio({ ...newPortfolio(), depositsPaise: 1.5 }), false);
+});
+
+test('deposit: cloud saving and loading still work with a deposited portfolio', () => {
+  const p = ok(buy(deposit(newPortfolio(), 100000).portfolio, { symbol: 'KO', quantity: 2, pricePaise: 650000, date: day }));
+  const { portfolioRow, tradeRows } = toRows('user-1', p);
+  const back = fromRows(portfolioRow, tradeRows);
+  assert.equal(back.cashPaise, p.cashPaise);
+  assert.deepEqual(back.holdings, p.holdings);
+  assert.equal(back.trades.length, 1);
+  assert.equal(back.depositsPaise, 100000); // the account keeps the deposits total too
+  assert.equal(toRows('u', newPortfolio()).portfolioRow.deposits_paise, undefined); // no bonus: saved as before
+});

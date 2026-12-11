@@ -178,18 +178,26 @@ appears anywhere on GitHub.
 
 **Learn:** databases, SQL basics, OAuth, data privacy
 
-## M9 Time machine and weekly challenge
+## M9 Time machine and daily challenge
 
 Learn from history without waiting years.
 
 - Time machine: invest 10,000 in 2016, see where it is today, with and without
   diversification
-- Weekly challenge: the same starting scenario for everyone, resets every Monday
+- Daily challenge (the weekly challenge became daily on 6 Dec 2026, because a weekly puzzle
+  was too easy to win and too easy to forget): one puzzle a day, the same for everyone, new at
+  midnight India time. Seven themes, one per weekday: higher or lower, spot the risk, compound
+  guess, hold or fold, beat the market, hidden cost, myth or fact.
+  Hold or fold includes the real crash scenarios from the old weekly challenge.
+- Streak bonus, paid for playing and not for being right: Rs 1,000 x streak day, up to Rs 7,000,
+  plus Rs 5,000 on day 7. A missed day starts again at day 1. The bonus is added as cash and
+  never counted as profit.
 
 **Done when:** Sahil runs the time machine for 3 portfolios and the results match the
-real price history.
+real price history. Sahil also plays the daily challenge on two days in a row and sees the
+streak and the bonus.
 
-**Learn:** historical data, seeded scenarios
+**Learn:** historical data, seeded puzzles (same day, same puzzle), streaks
 
 ## M10 A leaderboard that rewards being responsible
 

@@ -2,7 +2,7 @@
 
 **Impact level:** Level 0 — Built
 **Current milestone:** M9 — Time machine and weekly challenge
-**Current part:** M9 part 1 (time machine page) done and merged 22 Nov. Part 2 (weekly challenge) not started. Live at https://youth-investing-simulator.vercel.app
+**Current part:** M9 daily challenge built on branch `m9-daily-challenge` (6 Dec), waiting for Sahil to check the PR. Live at https://youth-investing-simulator.vercel.app
 
 ## Done
 - First session setup: project folder, docs/plan.pdf, PLAN.md, CLAUDE.md, PROGRESS.md, LEARNED.md
@@ -137,11 +137,33 @@
   the weekly challenge, "Done when" check (Sahil runs 3 portfolios, results match real prices),
   Build log entry, strip stays at 8/16 until M9 closes.
 
+- **M9 part 2 and 3** (22 Nov, merged as PR #5) — the time machine's "your stocks vs a spread-out
+  mix" comparison, and the first weekly challenge "survive the crash" (`lib/challenge.js`). Arjun found
+  the weekly challenge not interesting and too easy to win.
+
+- **M9 daily challenge** (6 Dec, branch `m9-daily-challenge`, this PR) — replaces the weekly idea.
+  `lib/daily.js` (day number at midnight IST, 7 themes Mon to Sun, streak: Rs 1,000 x streak day up
+  to Rs 7,000, plus Rs 5,000 on day 7, same day twice pays nothing, a missed day resets, paid for
+  playing not for being right). `lib/daily-puzzles.js` (seeded by day with mulberry32, from
+  `data/history.json`: higher or lower, spot the risk, hold or fold with the real crash SCENARIOS,
+  beat the market, compound guess, hidden cost, myth or fact; `checkAnswer`, `dailyPuzzle`).
+  `lib/myths.js` (15 statements, Arjun kept all). `deposit()`, `depositsOf()` and `profitPaise()` in
+  `lib/portfolio.js`; `buy()` and `sell()` keep the deposits total. `lib/cloud.js` saves
+  `deposits_paise`. Page `/daily` (`app/daily`), card on the home page, trade page profit no longer
+  counts the bonus. Also fixed the SPY "Calm" test (nightly prices moved SPY to 1.05%, so it now
+  tests the idea). `npm test` 182/182, `npm run build` clean.
+  The weekly challenge page (`/challenge`) stays, Arjun's call.
+
 ## Next step (exact)
-1. Finish M8 loose ends: Arjun answers the LEARNED question, then sends the update to Sahil on WhatsApp.
-2. M9 part 2: add "with and without diversification" to the time machine (one stock vs a spread
-   side by side), then a 15 minute check of the page on the live link.
-3. M9 part 3: the weekly challenge (same scenario for everyone, resets every Monday).
+1. Run `supabase/m9.sql` in the Supabase SQL Editor (adds `deposits_paise`), then check `/daily` at
+   localhost:3000 in two browsers (Lock in once, no replay, bonus on `/trade`, "since you started" unchanged).
+2. Commit, push, open the PR "M9: daily challenge with a streak bonus". Sahil checks it before it is merged.
+3. After merge: the M9 "Done when" check on the live link (Sahil: 3 time machine portfolios match real
+   prices, and the daily challenge on two days in a row). Then strip to 9/16, LEARNED question, update to Sahil.
+4. Still open from M8: Arjun answers the LEARNED question and sends the M8 update to Sahil on WhatsApp.
+
+Known gap: the streak is saved in the browser, not the account, so a signed-in learner could play again
+in a second browser. Fine for the pilot; fix before the M10 leaderboard.
 
 To check the nightly robot any time: `gh run list --workflow=prices.yml --limit 5`
 
@@ -163,6 +185,9 @@ To check the nightly robot any time: `gh run list --workflow=prices.yml --limit 
 
 - **21 Nov 2026** — M8 closed. New nightly-robot key set and checked green.
 - **22 Nov 2026** — M9 part 1: Time machine built, reshaped from Arjun's feedback, merged (PR #4).
+  Part 2 and 3 (comparison and weekly challenge) merged as PR #5.
+- **6 Dec 2026** — Arjun asked for a daily challenge with a streak. Built in six steps on
+  `m9-daily-challenge`, each tested before the next. PR waiting for Sahil.
 
 ## Note on how we work
 Arjun asked (12 Oct 2026) that Claude run the terminal commands rather than handing them

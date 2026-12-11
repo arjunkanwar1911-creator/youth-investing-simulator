@@ -82,3 +82,9 @@
 - A **fake client** is a pretend Supabase in memory. My tests run with no internet and still check every save and load.
 - A **Supabase address** ends at `.supabase.co`. The `/rest/v1/` one is only for the database, and the sign in code adds its own bits to the end.
 - **Exchange the code** is Supabase's last step after Google says yes. It needs the right **Client Secret**, so a wrong secret fails here even though the Google screen worked.
+
+## M9 daily challenge
+- A **seed** is a starting number for a shuffle. Same seed in, same puzzle out, so everyone gets the same puzzle on the same day.
+- A **streak** counts days in a row. Miss one day and it starts again at day 1.
+- A **deposit** is cash added from outside. It is kept apart from profit so a bonus never looks like investing skill.
+- A **pending** payment is saved first and cleared only once it really worked, so a failed save is retried and never paid twice.
